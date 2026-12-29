@@ -6,6 +6,8 @@ Documentação: [docs/](docs/README.md). Licença: [MIT](LICENSE).
 
 ## Rodar localmente
 
+Com o GNU Make: `make install` e depois `make dev`. `make help` lista os demais comandos. Sem Make, siga os passos abaixo.
+
 Requisitos: Docker com Compose, [uv](https://docs.astral.sh/uv/) e Node 24 ou mais novo.
 
 ```bash

@@ -100,6 +100,8 @@ fonte de contexto persistente.
 
 ### Comandos
 
+Atalhos no `Makefile` (`make help`); `make check` roda as verificações do CI, exceto o Gitleaks.
+
 | Ação | Comando |
 |---|---|
 | Banco (requer `.env`) | `docker compose up -d --wait` |
