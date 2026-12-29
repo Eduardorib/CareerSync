@@ -50,6 +50,11 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D42 | Python 3.13, Node 24 no CI e npm; health sem consultar o banco; licença em nome de `Eduardorib` | Plano do I1 |
 | D43 | Commit inicial na `main`, depois um branch e um PR por incremento; Conventional Commits em inglês | Plano do I1 |
 | D44 | I1 aprovado; PR 1 mesclado na `main` | Aprovação do autor |
+| D45 | Definir telas e estilo antes do frontend do I2 | Pedido do autor |
+| D46 | Direção visual "Grafite", com temas claro e escuro e opção para alternar (antes: tema escuro fora do MVP) | Escolha do autor entre cinco propostas |
+| D47 | No quadro, a etapa muda arrastando o cartão, sem seletor nele; o seletor fica na tela da candidatura | Pedido do autor; mantém um caminho sem arrastar |
+| D48 | Métricas e gráficos do design Grafite ficam para depois do MVP; o I3 sai só com o quadro | Decisão do autor; mantém o roadmap |
+| D49 | Estilo com Tailwind CSS e shadcn/ui (ADR 0010) | Decisão do autor |
 
 ## Restrições (definidas no texto inicial)
 
