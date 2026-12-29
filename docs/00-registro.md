@@ -1,0 +1,80 @@
+# CareerSync — Registro de decisões, hipóteses e questões
+
+Fonte única do que está decidido. Última atualização: 2026-12-28.
+
+## Decisões aprovadas
+
+| ID | Decisão | Origem |
+|---|---|---|
+| D01 | Nome do produto: **CareerSync** (substitui "ApplyFlow" do texto inicial) | Resposta 0.1 |
+| D02 | Primeira versão para o Brasil, em português | Resposta 0.1 |
+| D03 | Gratuito e de código aberto | Resposta 0.1 |
+| D04 | Versão funcional em uma semana, com mais de 25 horas de dedicação | Resposta 0.1 |
+| D05 | "Funcional" = publicada na internet, com uso apenas pelo autor | Resposta 0.1 |
+| D06 | Etapa 0 enxuta: documentos curtos, 3 aprovações, cerca de 1 dia | Resposta 0.1 |
+| D07 | Portfólio deve demonstrar backend, full stack, DevOps/qualidade e integração com IA | Resposta 0.1 |
+| D08 | MVP: candidaturas com descrição da vaga, Kanban, histórico de etapas e anotações | Resposta 0.2 |
+| D09 | Anexo de currículo é o item extra, se couber na semana | Resposta 0.2 |
+| D10 | Etapas do Kanban fixas na primeira versão | Resposta 0.2 |
+| D11 | Login com GitHub ou Google (provedor a escolher no bloco 2) | Resposta 0.2 |
+| D12 | Sete etapas: Interesse, Inscrito, Triagem, Entrevista, Teste técnico, Proposta, Encerrada | Resposta 0.3 |
+| D13 | Coluna única "Encerrada", com motivo obrigatório (contratado, reprovado, desistência, sem resposta) | Resposta 0.3 |
+| D14 | Movimentos livres entre etapas, inclusive reabrir | Resposta 0.3 |
+| D15 | Entrevistas registradas como anotações no MVP | Resposta 0.3 |
+| D16 | Bloco 1 aprovado, incluindo as propostas dos documentos 01 a 04 | Aprovação do bloco 1 |
+| D17 | A semana de D04 inclui o planejamento | Aprovação do bloco 1 |
+| D18 | Integração com IA fica para depois da primeira semana | Aprovação do bloco 1 |
+| D19 | A primeira versão é modelada como multiusuário | Aprovação do bloco 1 |
+| D20 | Login só com GitHub na primeira versão (refina D11) | Resposta 0.4 |
+| D21 | Sessão no servidor (PostgreSQL), com cookie protegido | Resposta 0.4 |
+| D22 | Lixeira por 30 dias; tela de restauração depois (altera RF03 e a regra 8 do domínio) | Resposta 0.4 |
+| D23 | Backups diários guardados por 30 dias | Resposta 0.4 |
+| D24 | Backend em monólito modular | Resposta 0.5 |
+| D25 | Frontend SPA com React, TypeScript e Vite | Resposta 0.5 |
+| D26 | ~~Currículos no disco do servidor~~ (substituída por D40) | Resposta 0.5 |
+| D27 | IA futura pelo OAuth do OpenRouter | Resposta 0.5 |
+| D28 | Isolamento por filtro de dono na aplicação, sem RLS | Resposta 0.6 |
+| D29 | Identificadores UUID | Resposta 0.6 |
+| D30 | Kanban ordenado pela mudança de etapa mais recente | Resposta 0.6 |
+| D31 | Origem em texto livre com sugestões | Resposta 0.6 |
+| D32 | Bloco 2 aprovado, incluindo as propostas dos documentos 05 a 08 e dos ADRs | Pedido da 0.7 |
+| D33 | Stack confirmada (ADR 0002) | Pedido da 0.7 |
+| D34 | LGPD como principal referência legal | Pedido da 0.7 |
+| D35 | Licença MIT | Resposta 0.7 |
+| D36 | Custo mensal zero | Resposta 0.7 |
+| D37 | Domínio gratuito por ora | Resposta 0.7 |
+| D38 | Testar a Oracle Free em 2026-12-28; se conta e VM não funcionarem no dia, usar Vercel + Neon | Pedido após a 0.7 |
+| D39 | Teste da Oracle encerrado sem VM (sem capacidade para `A1.Flex` em São Paulo) | 2026-12-28 |
+| D40 | Hospedagem na Vercel Hobby com Neon Free, incluindo as mudanças listadas em 09 (substitui ADRs 0005 e 0007 e o contêiner em produção) | Escolha após o teste |
+| D41 | Bloco 3 aprovado (documentos 09 e 10); Etapa 0 encerrada, sem iniciar a implementação | Aprovação do bloco 3 |
+
+## Restrições (definidas no texto inicial)
+
+- Multiusuário, com evolução incremental.
+- Simplicidade e manutenção fácil; sem microsserviços inicialmente.
+- O desenvolvedor não paga o consumo de IA dos usuários.
+- Funções essenciais funcionam sem IA.
+- A análise ATS não inventa experiências nem promete aprovação.
+- Privacidade e segurança dos dados são requisitos.
+
+## Stack
+
+Python, FastAPI, React, TypeScript, PostgreSQL, SQLAlchemy, Alembic e Docker (confirmadas em D33).
+
+## Hipóteses (ainda não confirmadas)
+
+Nenhuma no momento.
+
+## Questões abertas
+
+| ID | Questão | Resolver em |
+|---|---|---|
+| Q07 | Há como recusar o uso do conteúdo para treinar IA no plano Hobby? | Antes dos dados reais |
+
+## Agrupamento das aprovações (D06)
+
+| Bloco | Subetapas | Conteúdo |
+|---|---|---|
+| 1 | 0.1 – 0.3 | Visão, requisitos e domínio |
+| 2 | 0.4 – 0.6 | Segurança, arquitetura, dados e API |
+| 3 | 0.7 – 0.8 | Engenharia, operação e plano de implementação |
