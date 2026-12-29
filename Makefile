@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help env install db-up db-down db-logs db-shell api web dev format lint typecheck test build check
+.PHONY: help check-ports env install db-up db-down db-logs db-shell api web dev format lint typecheck test build check
 
 help: ## Lista os comandos
 	@awk -F':.*## ' '/^[a-zA-Z_-]+:.*## / {printf "  make %-10s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -33,7 +33,14 @@ api: ## Roda o backend em http://localhost:8000
 web: ## Roda o frontend em http://localhost:5173
 	cd frontend && npm run dev
 
-dev: db-up ## Sobe o banco, o backend e o frontend
+check-ports:
+	@busy=0; for port in 8000 5173; do \
+		if python3 -c "import socket; socket.create_connection(('localhost', $$port), 1)" 2>/dev/null; then \
+			echo "Erro: a porta $$port já está em uso. Encerre o processo que a usa (veja com: ss -ltnp) e tente de novo." >&2; busy=1; \
+		fi; \
+	done; exit $$busy
+
+dev: check-ports db-up ## Sobe o banco, o backend e o frontend
 	@$(MAKE) --no-print-directory -j2 api web
 
 format: ## Formata e corrige o código Python

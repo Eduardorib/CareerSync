@@ -4,6 +4,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
   server: {
+    // Falhar em vez de trocar de porta em silêncio.
+    strictPort: true,
     // Mesma origem no desenvolvimento: /api vai para o FastAPI (ADR 0003).
     proxy: { '/api': 'http://127.0.0.1:8000' },
   },
