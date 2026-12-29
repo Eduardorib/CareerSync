@@ -95,7 +95,20 @@ fonte de contexto persistente.
 - Contratos, formato de erro e limites seguem `08`. Mudou o contrato ou o esquema, atualize `08` ou `07` no mesmo trabalho.
 - Migrações via Alembic, compatíveis com a versão anterior.
 - Estilo e tipos: Ruff, mypy, ESLint, `tsc`.
-- Ao criar o projeto (I1), registre aqui os comandos reais de instalar, rodar, testar e verificar.
+- Commits no padrão Conventional Commits, em inglês. Depois do commit inicial, um branch e um PR por incremento.
+- Versões: Python 3.13, Node 24 (CI), TypeScript 6.0 (limite do `typescript-eslint`), PostgreSQL 17 local.
+
+### Comandos
+
+Atalhos no `Makefile` (`make help`); `make check` roda as verificações do CI, exceto o Gitleaks.
+
+| Ação | Comando |
+|---|---|
+| Banco (requer `.env`) | `docker compose up -d --wait` |
+| Backend: instalar e rodar | em `backend/`: `uv sync` e `uv run uvicorn app.main:app --reload` |
+| Backend: verificar e testar | em `backend/`: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest` |
+| Frontend: instalar e rodar | em `frontend/`: `npm install` e `npm run dev` |
+| Frontend: verificar e testar | em `frontend/`: `npm run lint && npm test && npm run build` |
 
 ## Processo incremental
 

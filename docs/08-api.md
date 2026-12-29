@@ -43,6 +43,8 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 | `GET /api/sources` | Origens já usadas pelo usuário | RF02 |
 | `PUT`, `GET`, `DELETE /api/applications/{id}/resume` | Envia, baixa e remove o PDF | RF07 |
 
+`GET /api/health` responde 200 com `{"status": "ok"}`, sem sessão e sem consultar o banco.
+
 ## Contratos principais
 
 Criar:
