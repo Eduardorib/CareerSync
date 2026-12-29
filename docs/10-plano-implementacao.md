@@ -1,6 +1,6 @@
 # CareerSync — Plano de implementação
 
-**Status:** aprovado no bloco 3 (D41); I1 implementado, aguardando o pipeline no PR e a aprovação do autor. Base: [requisitos](02-requisitos.md), [arquitetura](06-arquitetura.md) e [engenharia](09-engenharia.md).
+**Status:** aprovado no bloco 3 (D41); I1 concluído e aprovado (D44); próximo: I2. Base: [requisitos](02-requisitos.md), [arquitetura](06-arquitetura.md) e [engenharia](09-engenharia.md).
 
 As datas são metas, supondo que a semana começou em 2026-12-28 (D04, D17) e termina em 2027-01-03.
 

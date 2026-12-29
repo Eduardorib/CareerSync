@@ -49,6 +49,7 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D41 | Bloco 3 aprovado (documentos 09 e 10); Etapa 0 encerrada, sem iniciar a implementação | Aprovação do bloco 3 |
 | D42 | Python 3.13, Node 24 no CI e npm; health sem consultar o banco; licença em nome de `Eduardorib` | Plano do I1 |
 | D43 | Commit inicial na `main`, depois um branch e um PR por incremento; Conventional Commits em inglês | Plano do I1 |
+| D44 | I1 aprovado; PR 1 mesclado na `main` | Aprovação do autor |
 
 ## Restrições (definidas no texto inicial)
 
