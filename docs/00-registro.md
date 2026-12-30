@@ -61,6 +61,7 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D53 | Limite de login pelo firewall da Vercel: por IP, 10 requisições por minuto em `/api/auth/`, sem código na aplicação | Decisão do autor; o Hobby permite uma regra de limite; a criar quando o projeto existir |
 | D54 | Uso do conteúdo para treinar IA desativado nas configurações do time na Vercel (resolve a Q07) | Os termos ligam o uso por padrão no Hobby e permitem desligar; feito pelo autor |
 | D55 | I2 aprovado: publicação e login com GitHub em produção | Login em produção testado pelo autor |
+| D56 | No I3, o quadro mostra os cartões nas sete raias, sem arrastar; mudar de etapa entra no I4 | Decisão do autor; é a tela aprovada no design |
 
 ## Restrições (definidas no texto inicial)
 

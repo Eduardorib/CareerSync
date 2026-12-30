@@ -17,6 +17,14 @@
   --primary-foreground: #ffffff;
   --accent: #ede9fb;
   --destructive: #b0342a;
+  --stage-interest: #4b5563;
+  --stage-applied: #1d5fa8;
+  --stage-screening: #6d3fc4;
+  --stage-interview: #8a5300;
+  --stage-technical-test: #0f6e62;
+  --stage-offer: #2f6b1f;
+  --board: #ececf1;
+  --card-item: #ffffff;
 }
 
 .dark {
@@ -32,6 +40,14 @@
   --primary-foreground: #170d33;
   --accent: #2b2b2f;
   --destructive: #ff9f94;
+  --stage-interest: #c4c9d4;
+  --stage-applied: #8ec5ff;
+  --stage-screening: #c9b3ff;
+  --stage-interview: #ffcf70;
+  --stage-technical-test: #6fe0cf;
+  --stage-offer: #9be68a;
+  --board: #131314;
+  --card-item: #333338;
 }
 
 @theme inline {
@@ -47,6 +63,14 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-destructive: var(--destructive);
+  --color-stage-interest: var(--stage-interest);
+  --color-stage-applied: var(--stage-applied);
+  --color-stage-screening: var(--stage-screening);
+  --color-stage-interview: var(--stage-interview);
+  --color-stage-technical-test: var(--stage-technical-test);
+  --color-stage-offer: var(--stage-offer);
+  --color-board: var(--board);
+  --color-card-item: var(--card-item);
 }
 
 body {

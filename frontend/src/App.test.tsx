@@ -25,9 +25,10 @@ function renderAt(path: string) {
 function api(signedIn: boolean) {
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     if (init?.method === 'POST') return new Response(null, { status: 204 })
-    return signedIn && url === '/api/me'
-      ? Response.json({ id: '1', github_login: 'ana', name: 'Ana' })
-      : new Response(null, { status: 401 })
+    if (!signedIn) return new Response(null, { status: 401 })
+    return Response.json(
+      url === '/api/me' ? { id: '1', github_login: 'ana', name: 'Ana' } : [],
+    )
   })
   vi.stubGlobal('fetch', fetchMock)
   return fetchMock

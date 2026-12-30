@@ -10,7 +10,7 @@ Objetivo: poucas telas, identidade "Grafite" em dois temas. Uso em computador (R
 |---|---|---|---|
 | Entrar | `/entrar` | Nome, frase e botão "Entrar com GitHub"; aviso de acesso negado | I2 |
 | Estrutura | todas as autenticadas | Barra lateral com nome, "Candidaturas", troca de tema, usuário e "Sair" | I2 |
-| Quadro | `/` | Kanban e "Nova candidatura" | I3 (lista), I4 (arrastar) |
+| Quadro | `/` | Kanban e "Nova candidatura" | I3 (raias, D56), I4 (arrastar) |
 | Nova candidatura | diálogo sobre o quadro | Formulário | I3 |
 | Candidatura | `/candidaturas/:id` | Dados, etapa, histórico, anotações | I3, I4, I5 |
 | Currículo | seção em Candidatura | Enviar, baixar, remover | I7 |

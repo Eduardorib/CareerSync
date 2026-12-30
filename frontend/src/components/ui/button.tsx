@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-primary text-primary-foreground',
         ghost: 'justify-start px-2 hover:bg-accent',
+        secondary: 'border border-input hover:bg-accent',
+        destructive: 'border border-destructive text-destructive hover:bg-accent',
       },
     },
     defaultVariants: { variant: 'default' },
