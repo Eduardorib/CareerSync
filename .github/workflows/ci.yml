@@ -84,6 +84,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+      # O vercel build só usa a versão do .python-version se ela já estiver instalada;
+      # sem isso, a função sobe com outro Python e não carrega as dependências nativas.
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: backend/.python-version
       - run: npm install --global vercel@69.11.1
       - run: vercel pull --yes --environment=production
       - run: vercel build --prod
