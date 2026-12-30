@@ -8,10 +8,14 @@ import {
   type NewApplication,
   type Stage,
 } from '@/lib/applications'
+import { today } from '@/lib/dates'
 import { CLOSING_REASONS, STAGES } from '@/lib/stages'
+import { cn, focusRing } from '@/lib/utils'
 
-const CONTROL =
-  'min-h-11 w-full rounded-[10px] border border-input bg-transparent px-3 py-2 outline-offset-2 focus-visible:outline-3 focus-visible:outline-primary'
+const CONTROL = cn(
+  'min-h-11 w-full rounded-[10px] border border-input bg-transparent px-3 py-2',
+  focusRing,
+)
 
 type Props = {
   /** Candidatura em edição; sem ela, o formulário cria e pede a etapa. */
@@ -30,7 +34,8 @@ export function ApplicationForm({ application, pending, failed, onSubmit, onCanc
     role: application?.role ?? '',
     source: application?.source ?? '',
     url: application?.url ?? '',
-    applied_on: application?.applied_on ?? '',
+    // Só no cadastro: ao editar, uma data vazia continua vazia.
+    applied_on: application ? (application.applied_on ?? '') : today(),
     job_description: application?.job_description ?? '',
     stage: 'applied' as Stage,
     closing_reason: '' as ClosingReason | '',
@@ -70,19 +75,19 @@ export function ApplicationForm({ application, pending, failed, onSubmit, onCanc
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-      <Field label="Empresa" error={errors.company}>
+      <Field required label="Empresa" error={errors.company}>
         {(props) => (
           <input {...props} className={CONTROL} maxLength={200} required value={values.company}
             onChange={(event) => set('company', event.target.value)} />
         )}
       </Field>
-      <Field label="Cargo" error={errors.role}>
+      <Field required label="Cargo" error={errors.role}>
         {(props) => (
           <input {...props} className={CONTROL} maxLength={200} required value={values.role}
             onChange={(event) => set('role', event.target.value)} />
         )}
       </Field>
-      <Field label="Origem">
+      <Field label="Onde encontrou a vaga">
         {(props) => (
           <input {...props} className={CONTROL} maxLength={200} list={sourcesId} value={values.source}
             onChange={(event) => set('source', event.target.value)} />
@@ -99,14 +104,17 @@ export function ApplicationForm({ application, pending, failed, onSubmit, onCanc
       </Field>
       <Field label="Data da candidatura">
         {(props) => (
-          <input {...props} type="date" className={CONTROL} value={values.applied_on}
+          <input {...props} type="date" className={`${CONTROL} cursor-pointer`} value={values.applied_on}
+            // O navegador só abre o calendário pelo ícone; aqui, o campo inteiro abre.
+            // Sem suporte a `showPicker`, o campo continua funcionando como antes.
+            onClick={(event) => event.currentTarget.showPicker?.()}
             onChange={(event) => set('applied_on', event.target.value)} />
         )}
       </Field>
       {!application && (
-        <Field label="Etapa">
+        <Field required label="Etapa">
           {(props) => (
-            <select {...props} className={`${CONTROL} bg-card`} value={values.stage}
+            <select {...props} required className={`${CONTROL} bg-card`} value={values.stage}
               onChange={(event) => set('stage', event.target.value)}>
               {STAGES.map((stage) => (
                 <option key={stage.value} value={stage.value}>{stage.label}</option>
@@ -116,9 +124,9 @@ export function ApplicationForm({ application, pending, failed, onSubmit, onCanc
         </Field>
       )}
       {closed && (
-        <Field label="Motivo do encerramento" error={errors.closing_reason}>
+        <Field required label="Motivo do encerramento" error={errors.closing_reason}>
           {(props) => (
-            <select {...props} className={`${CONTROL} bg-card`} value={values.closing_reason}
+            <select {...props} required className={`${CONTROL} bg-card`} value={values.closing_reason}
               onChange={(event) => set('closing_reason', event.target.value)}>
               <option value="">Escolha</option>
               {CLOSING_REASONS.map((reason) => (
@@ -153,13 +161,22 @@ type ControlProps = { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?:
 function Field(props: {
   label: string
   error?: string
+  required?: boolean
   children: (control: ControlProps) => ReactNode
 }) {
   const id = useId()
   const errorId = `${id}-error`
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-medium">{props.label}</label>
+      <label htmlFor={id} className="font-medium">
+        {props.label}{' '}
+        {props.required ? (
+          // O leitor de tela já anuncia "obrigatório" pelo atributo do campo.
+          <span aria-hidden>*</span>
+        ) : (
+          <span className="font-normal text-muted-foreground/80">(opcional)</span>
+        )}
+      </label>
       {props.children({
         id,
         ...(props.error && { 'aria-invalid': true, 'aria-describedby': errorId }),

@@ -12,7 +12,7 @@ Objetivo: poucas telas, identidade "Grafite" em dois temas. Uso em computador (R
 | Estrutura | todas as autenticadas | Barra lateral com nome, "Candidaturas", troca de tema, usuário e "Sair" | I2 |
 | Quadro | `/` | Kanban e "Nova candidatura" | I3 (raias, D56), I4 (arrastar) |
 | Nova candidatura | diálogo sobre o quadro | Formulário | I3 |
-| Candidatura | `/candidaturas/:id` | Dados, etapa, histórico, anotações | I3, I4, I5 |
+| Candidatura | modal sobre o quadro, em `/candidaturas/:id` (D57) | Dados, etapa, histórico, anotações | I3, I4, I5 |
 | Currículo | seção em Candidatura | Enviar, baixar, remover | I7 |
 
 ```mermaid
@@ -56,11 +56,11 @@ Quadro, com as sete raias (rolagem horizontal quando não couberem):
 
 O canvas mostra também métricas e gráficos. Eles **não entram no MVP** (D48; ver [roadmap](03-mvp-roadmap.md)): o quadro do I3 sai sem eles.
 
-Candidatura:
+Candidatura (modal; o canvas ainda a mostra como página):
 
 ```text
-< Voltar ao quadro
-Cargo — Empresa                     Etapa [Entrevista v]  [Editar] [Excluir]
+Cargo — Empresa                                                      [x]
+Etapa [Entrevista v]                                  [Editar] [Excluir]
 -----------------------------------------+--------------------------------
 Origem, link, data da candidatura        | Anotações
                                          | [ nova anotação      ] [Salvar]
@@ -76,7 +76,7 @@ Descrição da vaga                        | 29/12/2026  texto  [editar] [x]
 | Situação | Comportamento |
 |---|---|
 | Carregando | Texto "Carregando..." no lugar do conteúdo |
-| Quadro vazio | Mensagem e botão "Nova candidatura" |
+| Quadro vazio | As raias, com a mensagem e o botão "Nova candidatura" no centro |
 | Erro | Mensagem em português e "Tentar de novo"; o formulário mantém o digitado |
 | Erro de validação | Mensagem junto ao campo |
 | Mover para Encerrada | Diálogo pede o motivo; cancelar devolve o cartão |
@@ -86,7 +86,7 @@ Descrição da vaga                        | 29/12/2026  texto  [editar] [x]
 
 ## Acessibilidade
 
-- No quadro, a etapa muda arrastando o cartão. Sem arrastar, o título do cartão abre a candidatura, onde fica o seletor "Etapa".
+- No quadro, a etapa muda arrastando o cartão. Sem arrastar, um clique em qualquer parte do cartão abre a candidatura, onde fica o seletor "Etapa".
 - Navegação por teclado, foco visível e rótulos em todos os campos.
 - Etapa e erro nunca indicados só por cor.
 
@@ -100,6 +100,7 @@ Ferramenta de estilo: Tailwind CSS com shadcn/ui ([ADR 0010](adr/0010-estilo-do-
 | Ícones | Traço simples, estilo Lucide |
 | Cantos | Painéis 16 px, cartões e campos 10 px |
 | Cartões | Sem borda; separados por tom e sombra leve |
+| Foco em campos e botões | Uma só linha roxa de 3 px, que cobre a borda do elemento; sem contorno afastado. No código, `focusRing` |
 | Espaçamento | Múltiplos de 2 px, com 12 px entre painéis |
 
 | Cor | Claro | Escuro |

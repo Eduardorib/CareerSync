@@ -62,6 +62,7 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D54 | Uso do conteúdo para treinar IA desativado nas configurações do time na Vercel (resolve a Q07) | Os termos ligam o uso por padrão no Hobby e permitem desligar; feito pelo autor |
 | D55 | I2 aprovado: publicação e login com GitHub em produção | Login em produção testado pelo autor |
 | D56 | No I3, o quadro mostra os cartões nas sete raias, sem arrastar; mudar de etapa entra no I4 | Decisão do autor; é a tela aprovada no design |
+| D57 | A candidatura abre em um modal sobre o quadro, ao clicar em qualquer parte do cartão (antes: página própria); o endereço `/candidaturas/:id` continua valendo | Decisão do autor |
 
 ## Restrições (definidas no texto inicial)
 

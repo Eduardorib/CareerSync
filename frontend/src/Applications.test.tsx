@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import App from './App.tsx'
+import { today } from './lib/dates.ts'
 
 afterEach(() => {
   cleanup()
@@ -42,6 +43,15 @@ function api(items: (typeof SAVED)[], failing: Record<string, number> = {}) {
 }
 
 function renderAt(path: string) {
+  // O jsdom não tem `ResizeObserver`, usado pela barra de rolagem.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(
     <QueryClientProvider client={client}>
@@ -53,7 +63,7 @@ function renderAt(path: string) {
 }
 
 const type = (label: string, value: string) =>
-  fireEvent.change(screen.getByLabelText(label), { target: { value } })
+  fireEvent.change(screen.getByLabelText(label, { exact: false }), { target: { value } })
 const click = async (name: string) =>
   fireEvent.click(await screen.findByRole('button', { name }))
 
@@ -65,6 +75,79 @@ test('mostra cada candidatura na raia da sua etapa', async () => {
   expect(within(column).getByRole('link', { name: 'Dev backend' })).toBeDefined()
   expect(within(column).getByText('hoje')).toBeDefined()
   expect(screen.getAllByRole('region')).toHaveLength(7)
+})
+
+test('marca os campos obrigatórios e os opcionais', async () => {
+  api([])
+  renderAt('/')
+
+  await click('Nova candidatura')
+
+  for (const label of ['Empresa *', 'Cargo *', 'Etapa *', 'Onde encontrou a vaga (opcional)']) {
+    expect(screen.getByLabelText(label)).toBeDefined()
+  }
+})
+
+test('o cadastro começa com a data de hoje, que pode ser apagada', async () => {
+  const calls = api([])
+  renderAt('/')
+
+  await click('Nova candidatura')
+  const date = screen.getByLabelText('Data da candidatura', { exact: false }) as HTMLInputElement
+  expect(date.value).toBe(today())
+
+  type('Empresa', 'Empresa X')
+  type('Cargo', 'Dev')
+  type('Data da candidatura', '')
+  await click('Salvar')
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(calls.find((call) => call.method === 'POST')?.body?.applied_on).toBeNull()
+})
+
+test('clicar no campo de data abre o calendário', async () => {
+  api([])
+  renderAt('/')
+  await click('Nova candidatura')
+
+  const date = screen.getByLabelText('Data da candidatura', { exact: false }) as HTMLInputElement
+  const showPicker = vi.fn()
+  date.showPicker = showPicker
+  fireEvent.click(date)
+
+  expect(showPicker).toHaveBeenCalledOnce()
+})
+
+test('o quadro vazio mostra as raias, o aviso e o botão', async () => {
+  api([])
+  renderAt('/')
+
+  expect(await screen.findByText('Você ainda não tem candidaturas.')).toBeDefined()
+  expect(screen.getAllByRole('region')).toHaveLength(7)
+  expect(screen.getAllByRole('button', { name: 'Nova candidatura' })).toHaveLength(1)
+})
+
+test('a roda do mouse move o quadro na horizontal', async () => {
+  api([SAVED])
+  renderAt('/')
+
+  const column = await screen.findByRole('region', { name: 'Entrevista' })
+  const board = column.closest('[data-radix-scroll-area-viewport]') as HTMLElement
+  Object.defineProperty(board, 'scrollWidth', { value: 2000 })
+  Object.defineProperty(board, 'clientWidth', { value: 800 })
+  board.scrollLeft = 300
+
+  fireEvent.wheel(column, { deltaY: -100 })
+  await waitFor(() => expect(board.scrollLeft).toBe(400))
+  fireEvent.wheel(column, { deltaY: 100 })
+  await waitFor(() => expect(board.scrollLeft).toBe(300))
+
+  // Uma raia com mais cartões do que cabem rola os cartões, não o quadro.
+  const list = within(column).getByRole('list')
+  Object.defineProperty(list, 'scrollHeight', { value: 900 })
+  Object.defineProperty(list, 'clientHeight', { value: 400 })
+  fireEvent.wheel(list, { deltaY: -100 })
+  expect(board.scrollLeft).toBe(300)
 })
 
 test('não envia sem empresa e cargo, nem com link inválido', async () => {
@@ -116,7 +199,7 @@ test('mantém o digitado quando salvar falha', async () => {
   await click('Salvar')
 
   expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível salvar')
-  expect((screen.getByLabelText('Empresa') as HTMLInputElement).value).toBe('Empresa X')
+  expect((screen.getByLabelText('Empresa *') as HTMLInputElement).value).toBe('Empresa X')
 })
 
 test('mostra a descrição como texto e edita sem enviar a etapa', async () => {
@@ -124,9 +207,10 @@ test('mostra a descrição como texto e edita sem enviar a etapa', async () => {
   renderAt('/candidaturas/a1')
 
   expect(await screen.findByText('<b>texto</b>')).toBeDefined()
+  expect(screen.getByRole('region', { name: 'Descrição da vaga' }).textContent).toBe('<b>texto</b>')
   expect(screen.getByText('28/12/2026')).toBeDefined()
   await click('Editar')
-  expect(screen.queryByLabelText('Etapa')).toBeNull()
+  expect(screen.queryByLabelText('Etapa', { exact: false })).toBeNull()
   type('Cargo', 'Dev pleno')
   await click('Salvar')
 
@@ -147,6 +231,18 @@ test('pede confirmação antes de excluir', async () => {
 
   expect(await screen.findByText('Você ainda não tem candidaturas.')).toBeDefined()
   expect(calls.some((call) => call.method === 'DELETE')).toBe(true)
+})
+
+test('o cartão abre a candidatura em um diálogo, que fecha de volta ao quadro', async () => {
+  api([SAVED])
+  renderAt('/')
+
+  fireEvent.click(await screen.findByRole('link', { name: 'Dev backend' }))
+  const dialog = await screen.findByRole('dialog', { name: 'Dev backend — Empresa X' })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Fechar' }))
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(screen.getByRole('region', { name: 'Entrevista' })).toBeDefined()
 })
 
 test('avisa quando a candidatura não existe', async () => {

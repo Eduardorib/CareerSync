@@ -2,10 +2,13 @@
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
-import { cn } from '@/lib/utils'
+import { cn, focusRing } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 font-semibold outline-offset-2 focus-visible:outline-3 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4',
+  [
+    'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 font-semibold disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4',
+    focusRing,
+  ],
   {
     variants: {
       variant: {

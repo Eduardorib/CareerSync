@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, Pencil, Trash2 } from 'lucide-react'
-import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Pencil, Trash2 } from 'lucide-react'
+import { type ReactNode, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { ApplicationForm } from '@/components/ApplicationForm'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
@@ -15,9 +15,11 @@ import {
 import { formatDate } from '@/lib/dates'
 import { CLOSING_REASONS, STAGES } from '@/lib/stages'
 
-export function ApplicationPage() {
+/** Candidatura aberta sobre o quadro; o endereço `/candidaturas/:id` continua valendo. */
+export function ApplicationDialog() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const client = useQueryClient()
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null)
   const key = ['application', id]
@@ -45,27 +47,32 @@ export function ApplicationPage() {
     onSuccess: () => {
       client.removeQueries({ queryKey: key })
       refreshLists()
-      navigate('/')
+      close()
     },
   })
 
-  const back = (
-    <Button variant="secondary" onClick={() => navigate('/')}>
-      <ArrowLeft aria-hidden />
-      Voltar ao quadro
-    </Button>
+  // Volta no histórico se veio do quadro; aberto pelo link direto, troca o endereço.
+  function close() {
+    if (location.state?.fromBoard) navigate(-1)
+    else navigate('/', { replace: true })
+  }
+
+  const frame = (title: string, children: ReactNode) => (
+    <Dialog open onOpenChange={close} title={title} viewer>
+      {children}
+    </Dialog>
   )
 
-  if (query.isPending) return <p>Carregando...</p>
+  if (query.isPending) return frame('Candidatura', <p>Carregando...</p>)
   if (!query.data) {
     // 404 e endereço inválido são a mesma coisa para quem usa.
     const missing = query.error instanceof ApiError && [404, 422].includes(query.error.status)
-    return (
+    return frame(
+      'Candidatura',
       <div role="alert" className="flex flex-col items-start gap-3">
         <p>{missing ? 'Candidatura não encontrada.' : 'Não foi possível carregar.'}</p>
         {!missing && <Button onClick={() => query.refetch()}>Tentar de novo</Button>}
-        {back}
-      </div>
+      </div>,
     )
   }
 
@@ -78,19 +85,14 @@ export function ApplicationPage() {
     setDialog(name)
   }
 
-  return (
-    <article className="flex max-w-3xl flex-col gap-4">
-      <div className="self-start">{back}</div>
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
-        <div>
-          <h1 className="text-xl font-semibold break-words">
-            {application.role} — {application.company}
-          </h1>
-          <p className={`font-semibold ${stage?.color}`}>
-            {stage?.label}
-            {reason && ` · ${reason.label}`}
-          </p>
-        </div>
+  return frame(
+    `${application.role} — ${application.company}`,
+    <article className="flex min-h-0 flex-col gap-4">
+      <header className="flex flex-none flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <p className={`text-lg font-semibold ${stage?.color}`}>
+          {stage?.label}
+          {reason && ` · ${reason.label}`}
+        </p>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => open('edit')}>
             <Pencil aria-hidden />
@@ -103,8 +105,8 @@ export function ApplicationPage() {
         </div>
       </header>
 
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2">
-        <dt className="text-muted-foreground">Origem</dt>
+      <dl className="grid flex-none grid-cols-[max-content_1fr] gap-x-4 gap-y-2">
+        <dt className="text-muted-foreground">Onde encontrou a vaga</dt>
         <dd className="break-words">{application.source ?? '—'}</dd>
         <dt className="text-muted-foreground">Link</dt>
         <dd className="break-all">
@@ -121,10 +123,18 @@ export function ApplicationPage() {
         <dd>{application.applied_on ? formatDate(application.applied_on) : '—'}</dd>
       </dl>
 
-      <section className="rounded-2xl bg-muted p-4">
-        <h2 className="mb-2 font-semibold">Descrição da vaga</h2>
-        {/* Sempre como texto, nunca como HTML. */}
-        <p className="break-words whitespace-pre-wrap">{application.job_description ?? '—'}</p>
+      {/* Só a descrição rola; o que está acima fica parado. */}
+      <section className="flex min-h-32 flex-col rounded-2xl bg-muted p-4">
+        <h2 id="job-description" className="mb-2 flex-none font-semibold">Descrição da vaga</h2>
+        {/* Focável para rolar pelo teclado. Sempre como texto, nunca como HTML. */}
+        <div
+          role="region"
+          aria-labelledby="job-description"
+          tabIndex={0}
+          className="min-h-0 overflow-y-auto break-words whitespace-pre-wrap outline-offset-2 focus-visible:outline-3 focus-visible:outline-primary"
+        >
+          {application.job_description ?? '—'}
+        </div>
       </section>
 
       <Dialog open={dialog === 'edit'} onOpenChange={() => setDialog(null)} title="Editar candidatura">
@@ -163,6 +173,6 @@ export function ApplicationPage() {
           </Button>
         </div>
       </Dialog>
-    </article>
+    </article>,
   )
 }

@@ -9,3 +9,9 @@ export function daysAgo(iso: string, now = new Date()): string {
 export function formatDate(value: string): string {
   return value.split('-').reverse().join('/')
 }
+
+/** A data de hoje em `aaaa-mm-dd`, no horário local (`toISOString` usaria UTC). */
+export function today(now = new Date()): string {
+  const two = (value: number) => String(value).padStart(2, '0')
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`
+}
