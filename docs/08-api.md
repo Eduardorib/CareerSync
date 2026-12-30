@@ -47,7 +47,7 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 
 ## Login
 
-`GET /api/auth/login` guarda `state` e o verificador PKCE em um cookie `HttpOnly` de 10 minutos e redireciona ao GitHub. `GET /api/auth/callback` sempre responde com redirecionamento: para `/` ao entrar; para `/entrar?erro=nao_autorizado` se a conta não está na lista, sem criar conta; para `/entrar?erro=falha` nos demais casos.
+`GET /api/auth/login` guarda `state` e o verificador PKCE em um cookie `HttpOnly` de 10 minutos e redireciona ao GitHub com `prompt=select_account`, para sempre permitir a escolha da conta. `GET /api/auth/callback` sempre responde com redirecionamento: para `/` ao entrar; para `/entrar?erro=nao_autorizado` se a conta não está na lista, sem criar conta; para `/entrar?erro=falha` nos demais casos.
 
 `GET /api/me` responde 200 com `{"id", "github_login", "name"}`; `POST /api/auth/logout` responde 204.
 
