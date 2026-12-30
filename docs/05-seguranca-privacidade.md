@@ -57,7 +57,7 @@ sequenceDiagram
 | Roubo de sessão ou CSRF | Cookie e proteção descritos acima; HTTPS |
 | Vazamento de segredos no repositório público | Variáveis de ambiente, arquivo de exemplo sem valores e verificação no CI |
 | Vazamento de backup | Cópia cifrada, em local separado do servidor |
-| Abuso das rotas de login | Limite de requisições |
+| Abuso das rotas de login | Limite de requisições no firewall da Vercel: 10 por minuto por IP em `/api/auth/` |
 | Dependência vulnerável | Alertas automáticos no repositório |
 
 ## LGPD

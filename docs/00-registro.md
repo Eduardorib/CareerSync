@@ -58,6 +58,8 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D50 | Na Vercel, um projeto com *Services* (`backend/` e `frontend/`) e prévias desligadas (ADR 0011) | Decisão do autor; a confirmar no primeiro deploy |
 | D51 | PostgreSQL 18, no Neon, no Docker local e no CI (antes: 17 local) | Decisão do autor |
 | D52 | Login com `state` e PKCE; conta não autorizada volta à tela Entrar com aviso (antes: status 403) | Decisão do autor |
+| D53 | Limite de login pelo firewall da Vercel: por IP, 10 requisições por minuto em `/api/auth/`, sem código na aplicação | Decisão do autor; o Hobby permite uma regra de limite; a criar quando o projeto existir |
+| D54 | Uso do conteúdo para treinar IA desativado nas configurações do time na Vercel (resolve a Q07) | Os termos ligam o uso por padrão no Hobby e permitem desligar; feito pelo autor |
 
 ## Restrições (definidas no texto inicial)
 
@@ -78,9 +80,7 @@ Nenhuma no momento.
 
 ## Questões abertas
 
-| ID | Questão | Resolver em |
-|---|---|---|
-| Q07 | Há como recusar o uso do conteúdo para treinar IA no plano Hobby? | Antes dos dados reais |
+Nenhuma no momento.
 
 ## Agrupamento das aprovações (D06)
 

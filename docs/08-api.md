@@ -19,7 +19,7 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 | 404 | Não existe, está na lixeira ou é de outro usuário |
 | 413 / 415 | Arquivo grande demais ou que não é PDF |
 | 422 | Dados inválidos |
-| 429 | Excesso de tentativas de login |
+| 429 | Excesso de tentativas de login; respondido pelo firewall da Vercel, fora do formato de erro da API |
 
 ## Endpoints
 
