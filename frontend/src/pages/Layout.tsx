@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BriefcaseBusiness, LogOut, SquareKanban } from 'lucide-react'
+import { useEffect } from 'react'
 import { Navigate, NavLink, Outlet } from 'react-router'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
-import { fetchMe, logout } from '@/lib/api'
+import { fetchMe, logout, UNAUTHORIZED } from '@/lib/api'
 
 /** Estrutura das telas autenticadas; sem sessão, leva a Entrar. */
 export function Layout() {
@@ -16,6 +17,12 @@ export function Layout() {
       client.setQueryData(['me'], null)
     },
   })
+
+  useEffect(() => {
+    const leave = () => client.setQueryData(['me'], null)
+    window.addEventListener(UNAUTHORIZED, leave)
+    return () => window.removeEventListener(UNAUTHORIZED, leave)
+  }, [client])
 
   if (me.isPending) return <p className="p-6">Carregando...</p>
   if (me.isError) {

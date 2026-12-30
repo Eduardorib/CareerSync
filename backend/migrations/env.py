@@ -3,7 +3,8 @@ import os
 from alembic import context
 from sqlalchemy import create_engine
 
-import app.auth.models  # noqa: F401  (registra as tabelas)
+import app.applications.models  # noqa: F401  (registra as tabelas)
+import app.auth.models  # noqa: F401
 from app.core.config import get_settings
 from app.core.db import Base
 

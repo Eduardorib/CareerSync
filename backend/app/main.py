@@ -2,6 +2,7 @@ from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 
+from app.applications.router import router as applications_router
 from app.auth.router import router as auth_router
 from app.core.config import get_settings
 from app.core.errors import error_response, install_error_handlers
@@ -9,6 +10,7 @@ from app.core.errors import error_response, install_error_handlers
 app = FastAPI(title="CareerSync", docs_url=None, redoc_url=None, openapi_url=None)
 install_error_handlers(app)
 app.include_router(auth_router)
+app.include_router(applications_router)
 
 
 @app.middleware("http")

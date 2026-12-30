@@ -43,6 +43,7 @@ def test_login_redirects_to_github_with_state_and_pkce() -> None:
     )
     assert query["redirect_uri"] == [f"{ORIGIN}/api/auth/callback"]
     assert query["code_challenge_method"] == ["S256"]
+    assert query["prompt"] == ["select_account"]
     assert query["state"][0] and query["code_challenge"][0]
     cookie = response.headers["set-cookie"].lower()
     assert "httponly" in cookie and "secure" in cookie and "samesite=lax" in cookie

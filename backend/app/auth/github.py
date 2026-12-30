@@ -27,6 +27,9 @@ def authorize_url(
             "state": state,
             "code_challenge": challenge,
             "code_challenge_method": "S256",
+            # Sem isso, o GitHub reaproveita a conta aberta no navegador e quem foi
+            # recusado não consegue escolher outra.
+            "prompt": "select_account",
         }
     )
     return f"https://github.com/login/oauth/authorize?{query}"

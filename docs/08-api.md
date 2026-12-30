@@ -47,7 +47,7 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 
 ## Login
 
-`GET /api/auth/login` guarda `state` e o verificador PKCE em um cookie `HttpOnly` de 10 minutos e redireciona ao GitHub. `GET /api/auth/callback` sempre responde com redirecionamento: para `/` ao entrar; para `/entrar?erro=nao_autorizado` se a conta não está na lista, sem criar conta; para `/entrar?erro=falha` nos demais casos.
+`GET /api/auth/login` guarda `state` e o verificador PKCE em um cookie `HttpOnly` de 10 minutos e redireciona ao GitHub com `prompt=select_account`, para sempre permitir a escolha da conta. `GET /api/auth/callback` sempre responde com redirecionamento: para `/` ao entrar; para `/entrar?erro=nao_autorizado` se a conta não está na lista, sem criar conta; para `/entrar?erro=falha` nos demais casos.
 
 `GET /api/me` responde 200 com `{"id", "github_login", "name"}`; `POST /api/auth/logout` responde 204.
 
@@ -78,6 +78,14 @@ PUT /api/applications/{id}/stage
 ```
 
 A etapa e o evento de histórico são gravados na mesma transação. Repetir a etapa atual não cria evento; para corrigir o motivo, reabra e encerre de novo.
+
+## Respostas de candidaturas
+
+Uma candidatura tem `id`, `company`, `role`, `source`, `url`, `applied_on`, `stage`, `closing_reason`, `stage_changed_at`, `created_at`, `updated_at` e `job_description`; a lista de `GET /api/applications` vem sem a descrição, da mudança de etapa mais recente para a mais antiga. `POST` responde 201 e `DELETE`, 204.
+
+`PATCH` altera só os campos enviados; texto vazio ou `null` limpa um campo opcional. Campo desconhecido, inclusive `stage` na edição, responde 422. Um `id` que não é UUID também responde 422.
+
+`GET /api/sources` responde com uma lista de textos, sem repetição, em ordem alfabética.
 
 ## Fluxo de uma mudança de etapa
 
