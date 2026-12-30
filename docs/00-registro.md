@@ -55,6 +55,9 @@ Fonte única do que está decidido. Última atualização: 2026-12-29.
 | D47 | No quadro, a etapa muda arrastando o cartão, sem seletor nele; o seletor fica na tela da candidatura | Pedido do autor; mantém um caminho sem arrastar |
 | D48 | Métricas e gráficos do design Grafite ficam para depois do MVP; o I3 sai só com o quadro | Decisão do autor; mantém o roadmap |
 | D49 | Estilo com Tailwind CSS e shadcn/ui (ADR 0010) | Decisão do autor |
+| D50 | Na Vercel, um projeto com *Services* (`backend/` e `frontend/`) e prévias desligadas (ADR 0011) | Decisão do autor; a confirmar no primeiro deploy |
+| D51 | PostgreSQL 18, no Neon, no Docker local e no CI (antes: 17 local) | Decisão do autor |
+| D52 | Login com `state` e PKCE; conta não autorizada volta à tela Entrar com aviso (antes: status 403) | Decisão do autor |
 
 ## Restrições (definidas no texto inicial)
 

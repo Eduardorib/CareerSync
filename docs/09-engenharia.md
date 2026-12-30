@@ -53,7 +53,7 @@ Em cada pull request: verificações e testes. Na `main`, após passarem: migra�
 
 | Ambiente | Banco | Login |
 |---|---|---|
-| Local | PostgreSQL no Docker | App OAuth de desenvolvimento |
+| Local | PostgreSQL 18 no Docker | App OAuth de desenvolvimento |
 | CI | PostgreSQL temporário | Simulado nos testes |
 | Produção | Neon | App OAuth de produção |
 

@@ -1,4 +1,54 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Cores do design Grafite (docs/11-design.md). */
+:root {
+  color-scheme: light;
+  --background: #e6e6ec;
+  --card: #ffffff;
+  --muted: #f4f4f7;
+  --foreground: #1c1c22;
+  --muted-foreground: #55555f;
+  --border: #e2e2e8;
+  --input: #74747d;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --accent: #ede9fb;
+  --destructive: #b0342a;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c0c0d;
+  --card: #1a1a1c;
+  --muted: #232327;
+  --foreground: #f4f4f5;
+  --muted-foreground: #c3c3ca;
+  --border: #3a3a40;
+  --input: #74747d;
+  --primary: #a78bfa;
+  --primary-foreground: #170d33;
+  --accent: #2b2b2f;
+  --destructive: #ff9f94;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  margin: 2rem;
+  @apply bg-background font-sans text-sm text-foreground antialiased;
 }

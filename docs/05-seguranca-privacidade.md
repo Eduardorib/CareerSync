@@ -21,14 +21,14 @@ sequenceDiagram
     participant A as CareerSync
     participant G as GitHub
     U->>A: Entrar
-    A->>G: Redirecionar (com state)
+    A->>G: Redirecionar (com state e PKCE)
     G->>U: Autorizar
     U->>A: Retorno com código
     A->>G: Trocar código e obter ID do usuário
     alt ID autorizado
         A->>U: Cookie de sessão
     else não autorizado
-        A->>U: Acesso negado, sem criar conta
+        A->>U: Volta à tela Entrar com aviso, sem criar conta
     end
 ```
 

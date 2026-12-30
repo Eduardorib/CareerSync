@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-ports env install db-up db-down db-logs db-shell api web dev format lint typecheck test build check
+.PHONY: help check-ports env install db-up db-down db-logs db-shell migrate api web dev format lint typecheck test build check
 
 help: ## Lista os comandos
 	@awk -F':.*## ' '/^[a-zA-Z_-]+:.*## / {printf "  make %-10s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -27,6 +27,9 @@ db-logs: ## Acompanha os logs do banco
 db-shell: ## Abre o psql no banco local
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
 
+migrate: db-up ## Aplica as migrações no banco local
+	cd backend && uv run alembic upgrade head
+
 api: ## Roda o backend em http://localhost:8000
 	cd backend && uv run uvicorn app.main:app --reload
 
@@ -40,7 +43,7 @@ check-ports:
 		fi; \
 	done; exit $$busy
 
-dev: check-ports db-up ## Sobe o banco, o backend e o frontend
+dev: check-ports migrate ## Sobe o banco, o backend e o frontend
 	@$(MAKE) --no-print-directory -j2 api web
 
 format: ## Formata e corrige o código Python

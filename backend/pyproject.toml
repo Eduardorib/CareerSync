@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "API do CareerSync"
 requires-python = "==3.13.*"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.170.2",
+    "httpx2>=2.18.4",
+    "psycopg[binary]>=3.3.11",
+    "python-dotenv>=1.2.5",
+    "sqlalchemy>=2.1.10",
     "uvicorn>=0.58.0",
 ]
 
@@ -21,7 +26,6 @@ files = ["app", "tests"]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18.4",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",

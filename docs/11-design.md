@@ -131,6 +131,6 @@ As cores de etapa aparecem no título da raia e no histórico, sempre junto do n
 - Na primeira visita, segue a preferência do sistema.
 - A escolha fica no navegador (`localStorage`); não vai para o banco nem para a API.
 
-## Ponto em aberto: conta não autorizada
+## Conta não autorizada
 
-A [API](08-api.md) prevê status 403. Como o retorno do GitHub é uma navegação do navegador, um 403 em JSON apareceria cru na tela. **Proposta:** o retorno redireciona para `/entrar?erro=nao_autorizado`, sem criar conta nem sessão. Se aprovada, `08` e o diagrama de `05` mudam.
+O retorno do GitHub é uma navegação do navegador, então a API redireciona para `/entrar?erro=nao_autorizado`, sem criar conta nem sessão (D52).

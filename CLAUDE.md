@@ -97,7 +97,7 @@ fonte de contexto persistente.
 - Migrações via Alembic, compatíveis com a versão anterior.
 - Estilo e tipos: Ruff, mypy, ESLint, `tsc`.
 - Commits no padrão Conventional Commits, em inglês. Depois do commit inicial, um branch e um PR por incremento.
-- Versões: Python 3.13, Node 24 (CI), TypeScript 6.0 (limite do `typescript-eslint`), PostgreSQL 17 local.
+- Versões: Python 3.13, Node 24 (CI), TypeScript 6.0 (limite do `typescript-eslint`), PostgreSQL 18.
 
 ### Comandos
 
