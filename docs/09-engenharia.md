@@ -85,14 +85,17 @@ Orçamento mensal: **US$ 0**, com endereço `vercel.app`. Ao atingir um limite, 
 | Projeto pode ser pausado ou o Blob bloqueado por 30 dias ao passar do limite | Backup fora da Vercel; aplicação sem dependência forte do provedor |
 | Cron roda em algum momento dentro da hora marcada | Limpeza idempotente |
 
-## A verificar no primeiro deploy
+## Conferido no primeiro deploy (2026-12-30)
 
-- `gru1` disponível no plano Hobby, e se `regions` vale para as funções dos *Services* (conferir no resumo do deploy).
-- Abrir `/entrar` direto pelo endereço (a reescrita para `index.html` dentro do serviço não está documentada).
-- `vercel build` e `vercel deploy --prebuilt` com *Services*, e o ponto de entrada `app.main:app`.
-- Versão do Node usada no frontend (24) e o *Framework Preset* do projeto no painel.
+- `regions` vale para os *Services*: a função do backend está em `gru1`, no plano Hobby.
+- `/entrar` abre direto pelo endereço.
+- `vercel build` e `vercel deploy --prebuilt` funcionam com *Services* e `app.main:app`. O Python do `.python-version` precisa estar instalado antes do build; sem isso, a função sobe com outra versão e responde 500.
+- O frontend é construído no GitHub Actions com o Node 24 (`.nvmrc`); o *Framework Preset* do projeto é *Services*.
+- O limite de login do firewall (D53) responde 429.
+
+## A verificar
+
 - Como o cron da Vercel se autentica na rota de limpeza.
-- Criar a regra de limite de login no firewall (D53) e conferir a resposta 429.
 - Acesso ao Vercel Blob a partir do Python, antes de começar o RF07.
 - Se o GitHub desativa o agendamento do backup em repositório sem atividade.
 - Se o R2 e o Neon pedem cartão no cadastro (a página do Neon diz que não).
