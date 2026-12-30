@@ -1,6 +1,6 @@
 # CareerSync — Plano de implementação
 
-**Status:** aprovado no bloco 3 (D41); I1 concluído e aprovado (D44); I2 em andamento: banco, login e telas prontos localmente; login com o GitHub real testado pelo autor; `vercel.json` criado, ainda não testado na Vercel; contas (Vercel, Neon), app OAuth de produção, variáveis, segredos do GitHub e regra de limite de login (D53) criados pelo autor, em `career-sync-ashy-three.vercel.app`; workflow de deploy criado; falta o primeiro deploy, com o merge na `main`, e conferir a versão publicada. Base: [requisitos](02-requisitos.md), [arquitetura](06-arquitetura.md) e [engenharia](09-engenharia.md).
+**Status:** aprovado no bloco 3 (D41); I1 concluído e aprovado (D44); I2 concluído e aprovado (D55), publicado em `career-sync-ashy-three.vercel.app`; próximo: I3; o limite de login (D53), listado no I6, já está ativo no firewall. Base: [requisitos](02-requisitos.md), [arquitetura](06-arquitetura.md) e [engenharia](09-engenharia.md).
 
 As datas são metas, supondo que a semana começou em 2026-12-28 (D04, D17) e termina em 2027-01-03.
 

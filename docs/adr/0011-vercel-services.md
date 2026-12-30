@@ -1,6 +1,6 @@
 # ADR 0011 — Layout na Vercel com Services
 
-**Status:** Aceita; falta confirmar no primeiro deploy
+**Status:** Aceita; confirmada no primeiro deploy (2026-12-30)
 
 ## Contexto
 
