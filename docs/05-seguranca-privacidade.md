@@ -21,14 +21,14 @@ sequenceDiagram
     participant A as CareerSync
     participant G as GitHub
     U->>A: Entrar
-    A->>G: Redirecionar (com state)
+    A->>G: Redirecionar (com state e PKCE)
     G->>U: Autorizar
     U->>A: Retorno com código
     A->>G: Trocar código e obter ID do usuário
     alt ID autorizado
         A->>U: Cookie de sessão
     else não autorizado
-        A->>U: Acesso negado, sem criar conta
+        A->>U: Volta à tela Entrar com aviso, sem criar conta
     end
 ```
 
@@ -57,7 +57,7 @@ sequenceDiagram
 | Roubo de sessão ou CSRF | Cookie e proteção descritos acima; HTTPS |
 | Vazamento de segredos no repositório público | Variáveis de ambiente, arquivo de exemplo sem valores e verificação no CI |
 | Vazamento de backup | Cópia cifrada, em local separado do servidor |
-| Abuso das rotas de login | Limite de requisições |
+| Abuso das rotas de login | Limite de requisições no firewall da Vercel: 10 por minuto por IP em `/api/auth/` |
 | Dependência vulnerável | Alertas automáticos no repositório |
 
 ## LGPD

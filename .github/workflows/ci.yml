@@ -12,6 +12,19 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: careersync
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: careersync
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U careersync" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://careersync:ci-only@localhost:5432/careersync
     defaults:
       run:
         working-directory: backend
@@ -51,3 +64,41 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+
+  # Publica só a main, depois que todas as verificações passam.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, frontend, secrets]
+    runs-on: ubuntu-latest
+    # Um deploy por vez; um em andamento não é cancelado no meio da migração.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global vercel@69.11.1
+      - run: vercel pull --yes --environment=production
+      - run: vercel build --prod
+      # A migração vem depois do build: se o build falhar, o banco não muda.
+      - name: Migrar o banco
+        working-directory: backend
+        env:
+          DATABASE_URL_DIRECT: ${{ secrets.DATABASE_URL_DIRECT }}
+        run: |
+          uv sync --locked --no-dev
+          uv run --no-dev alembic upgrade head
+      - run: vercel deploy --prebuilt --prod
+      - name: Conferir o site publicado
+        run: |
+          for path in /api/health /entrar; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors \
+              --output /dev/null "https://career-sync-ashy-three.vercel.app$path"
+          done

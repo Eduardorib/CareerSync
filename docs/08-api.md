@@ -15,11 +15,11 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 | Status | Quando |
 |---|---|
 | 401 | Sem sessão válida |
-| 403 | Conta não autorizada ou origem inválida |
+| 403 | Origem inválida |
 | 404 | Não existe, está na lixeira ou é de outro usuário |
 | 413 / 415 | Arquivo grande demais ou que não é PDF |
 | 422 | Dados inválidos |
-| 429 | Excesso de tentativas de login |
+| 429 | Excesso de tentativas de login; respondido pelo firewall da Vercel, fora do formato de erro da API |
 
 ## Endpoints
 
@@ -44,6 +44,12 @@ Contratos do MVP sobre o [modelo de dados](07-modelo-dados.md).
 | `PUT`, `GET`, `DELETE /api/applications/{id}/resume` | Envia, baixa e remove o PDF | RF07 |
 
 `GET /api/health` responde 200 com `{"status": "ok"}`, sem sessão e sem consultar o banco.
+
+## Login
+
+`GET /api/auth/login` guarda `state` e o verificador PKCE em um cookie `HttpOnly` de 10 minutos e redireciona ao GitHub. `GET /api/auth/callback` sempre responde com redirecionamento: para `/` ao entrar; para `/entrar?erro=nao_autorizado` se a conta não está na lista, sem criar conta; para `/entrar?erro=falha` nos demais casos.
+
+`GET /api/me` responde 200 com `{"id", "github_login", "name"}`; `POST /api/auth/logout` responde 204.
 
 ## Contratos principais
 

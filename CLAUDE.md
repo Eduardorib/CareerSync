@@ -11,7 +11,7 @@ Status e próximo incremento: `docs/10-plano-implementacao.md`.
 ## Stack aprovada
 
 - **Backend:** Python, FastAPI, SQLAlchemy (síncrono), Alembic, PostgreSQL; dependências com `uv`.
-- **Frontend:** React, TypeScript, Vite (SPA), React Router, TanStack Query, dnd-kit.
+- **Frontend:** React, TypeScript, Vite (SPA), React Router, TanStack Query, dnd-kit, Tailwind CSS com shadcn/ui.
 - **Produção:** Vercel Hobby (SPA e API, `gru1`), Neon, Vercel Blob privado, cron da Vercel, backup no Cloudflare R2.
 - **Local e CI:** PostgreSQL em Docker (local) ou temporário (CI); arquivos em disco.
 - **CI/CD:** GitHub Actions.
@@ -40,6 +40,7 @@ Status e próximo incremento: `docs/10-plano-implementacao.md`.
 | `docs/08-api.md`                   | Convenções, erros, endpoints, contratos                                          |
 | `docs/09-engenharia.md`            | Repositório, testes, CI/CD, ambientes, backup, custos, itens a verificar         |
 | `docs/10-plano-implementacao.md`   | Backlog em incrementos (I1–I7) e critérios de conclusão                          |
+| `docs/11-design.md` | Telas, navegação, comportamentos e estilo |
 | `docs/adr/`                        | Justificativas; respeite o **Status** (0005 e 0007 foram substituídos pelo 0009) |
 
 ## Consulta de documentação e contexto
@@ -66,7 +67,7 @@ listados na seção "Documentos".
 | Endpoint                         | `08`, `07`, `05`, ADR 0008                            |
 | Banco ou migração                | `07`, `04`, `09` (CI/CD)                              |
 | Login e sessão                   | `05`, `08`, ADR 0004                                  |
-| Frontend                         | `02`, `08`, `04`, ADR 0003                            |
+| Frontend                         | `11`, `02`, `08`, `04`, ADR 0003                            |
 | Currículos                       | `02` (RF07), `05`, `07`, ADR 0009, `09` (a verificar) |
 | Deploy, CI, backup, cron         | `09`, `05`, ADR 0009                                  |
 | Escopo ou funcionalidade nova    | `03`, `01`, `00`                                      |
@@ -96,7 +97,7 @@ fonte de contexto persistente.
 - Migrações via Alembic, compatíveis com a versão anterior.
 - Estilo e tipos: Ruff, mypy, ESLint, `tsc`.
 - Commits no padrão Conventional Commits, em inglês. Depois do commit inicial, um branch e um PR por incremento.
-- Versões: Python 3.13, Node 24 (CI), TypeScript 6.0 (limite do `typescript-eslint`), PostgreSQL 17 local.
+- Versões: Python 3.13, Node 24 (CI), TypeScript 6.0 (limite do `typescript-eslint`), PostgreSQL 18.
 
 ### Comandos
 

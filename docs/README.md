@@ -13,5 +13,6 @@
 | [08 API](08-api.md) | Endpoints e contratos |
 | [09 Engenharia](09-engenharia.md) | Hospedagem, testes, CI/CD e backup |
 | [10 Plano](10-plano-implementacao.md) | Incrementos da primeira semana |
+| [11 Design](11-design.md) | Telas, comportamentos e estilo |
 
 Decisões de arquitetura: [adr/](adr/).

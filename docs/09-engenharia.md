@@ -28,7 +28,7 @@ Aprovadas e já refletidas nos documentos 02, 05, 06 e nos ADRs.
 | Currículos no disco (ADR 0005) | Vercel Blob privado | Não há disco persistente a usar |
 | PDF até 5 MB | Até 4 MB | Limite de 4,5 MB por requisição |
 | Comando agendado (ADR 0007) | Rota de limpeza protegida por segredo, chamada pelo cron | Não há servidor para executar comandos |
-| Limite de login em memória ou no proxy | Recurso de firewall da Vercel ou contagem no banco (verificar) | Funções não compartilham memória |
+| Limite de login em memória ou no proxy | Regra de limite no firewall da Vercel, criada no painel (D53) | Funções não compartilham memória |
 
 ## Repositório
 
@@ -53,7 +53,7 @@ Em cada pull request: verificações e testes. Na `main`, após passarem: migra�
 
 | Ambiente | Banco | Login |
 |---|---|---|
-| Local | PostgreSQL no Docker | App OAuth de desenvolvimento |
+| Local | PostgreSQL 18 no Docker | App OAuth de desenvolvimento |
 | CI | PostgreSQL temporário | Simulado nos testes |
 | Produção | Neon | App OAuth de produção |
 
@@ -80,16 +80,19 @@ Orçamento mensal: **US$ 0**, com endereço `vercel.app`. Ao atingir um limite, 
 
 | Risco | O que fazer |
 |---|---|
-| Os termos do Hobby lidos permitem usar o conteúdo para treinar IA | Verificar como recusar antes de inserir dados reais; rever antes de abrir a outros |
+| Os termos do Hobby lidos permitem usar o conteúdo para treinar IA | Uso desativado nas configurações do time (D54); rever antes de abrir a outros |
 | Hobby é só para uso pessoal ou não comercial | Rever a hospedagem se houver cobrança |
 | Projeto pode ser pausado ou o Blob bloqueado por 30 dias ao passar do limite | Backup fora da Vercel; aplicação sem dependência forte do provedor |
 | Cron roda em algum momento dentro da hora marcada | Limpeza idempotente |
 
 ## A verificar no primeiro deploy
 
-- `gru1` disponível no plano Hobby.
+- `gru1` disponível no plano Hobby, e se `regions` vale para as funções dos *Services* (conferir no resumo do deploy).
+- Abrir `/entrar` direto pelo endereço (a reescrita para `index.html` dentro do serviço não está documentada).
+- `vercel build` e `vercel deploy --prebuilt` com *Services*, e o ponto de entrada `app.main:app`.
+- Versão do Node usada no frontend (24) e o *Framework Preset* do projeto no painel.
 - Como o cron da Vercel se autentica na rota de limpeza.
-- Se há limite de requisições no firewall do Hobby; senão, contar no banco.
+- Criar a regra de limite de login no firewall (D53) e conferir a resposta 429.
 - Acesso ao Vercel Blob a partir do Python, antes de começar o RF07.
 - Se o GitHub desativa o agendamento do backup em repositório sem atividade.
 - Se o R2 e o Neon pedem cartão no cadastro (a página do Neon diz que não).

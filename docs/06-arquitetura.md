@@ -52,3 +52,5 @@ Mudança de etapa e registro no histórico acontecem na mesma transação.
 | [0007](adr/0007-tarefas-agendadas.md) | Tarefas periódicas | Substituída por 0009 |
 | [0008](adr/0008-isolamento-na-aplicacao.md) | Isolamento | Aceita |
 | [0009](adr/0009-vercel-neon.md) | Hospedagem Vercel e Neon | Aceita |
+| [0010](adr/0010-estilo-do-frontend.md) | Estilo do frontend | Aceita |
+| [0011](adr/0011-vercel-services.md) | Layout na Vercel com Services | Aceita |
